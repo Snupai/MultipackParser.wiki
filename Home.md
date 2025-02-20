@@ -14,4 +14,4 @@ MultipackParser is a command line tool that can be run from the terminal.
 
 ## How to use MultipackParser?
 
-MultipackParser is a command line tool that can be run from the terminal. For detailed usage instructions, see the [Command Line Interface](./usage/cli.md) documentation.
+MultipackParser is a command line tool that can be run from the terminal. For detailed usage instructions, see the [Command Line Interface](https://github.com/Snupai/MultipackParser/wiki/cli) documentation.
