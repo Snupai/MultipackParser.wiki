@@ -3,15 +3,24 @@
 ## Basic Usage
 
 ```
-usage: MultipackParser [-h] [-v] [-V] [-l]
+usage: MultipackParser [-h] [-v] [-l] [-V]
 
 Multipack Parser Application
 
 options:
--h, --help show this help message and exit
--v, --version Show version information and exit
--V, --verbose Enable verbose logging
--l, --license Show license information and exit
+  -h, --help     show this help message and exit
+
+Information:
+  -v, --version  Show version information and exit
+  -l, --license  Show license information and exit
+
+Debug Options:
+  -V, --verbose  Enable verbose (debug) logging output
+
+Examples:
+  MultipackParser                     # Run normally
+  MultipackParser -v                  # Show version and exit
+  MultipackParser -V                  # Run with verbose logging
 ```
 
 ## Common Commands
