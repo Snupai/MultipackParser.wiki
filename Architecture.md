@@ -98,3 +98,6 @@ flowchart LR
 - Robot status monitor runs in dedicated thread.
 - USB database refresh is asynchronous (`QtConcurrent`).
 - Safety monitoring uses periodic timer checks.
+
+---
+[← Previous: XML-RPC API](XML-RPC-API) | [Home](Home) | [Next: Troubleshooting →](Troubleshooting)

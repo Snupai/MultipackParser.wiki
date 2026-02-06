@@ -32,3 +32,6 @@
 - C++17 + Qt6 signals/slots.
 - Ownership mostly via QObject parenting and smart pointers.
 - Runtime state shared through `GlobalState`.
+
+---
+[← Previous: Troubleshooting](Troubleshooting) | [Home](Home) | [Next: Home →](Home)

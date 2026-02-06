@@ -25,3 +25,6 @@ This wiki is the practical guide for operators, integrators, and developers.
 - Talks to UR Dashboard Server (default port `29999`) for robot status and control.
 - Monitors scanner/safety state and plays warning/alarm audio.
 - Supports online and offline signed update workflows.
+
+---
+[Home](Home) | [Next: Getting Started →](Getting-Started)

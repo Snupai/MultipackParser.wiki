@@ -34,3 +34,6 @@
 - Check volume toggle in UI.
 - Verify custom audio file paths in settings.
 - Ensure audio backend is available on target OS.
+
+---
+[← Previous: Architecture](Architecture) | [Home](Home) | [Next: Development Notes →](Development)

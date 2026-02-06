@@ -70,3 +70,6 @@ flowchart LR
     Ur20["UR20 Palette Control Methods"] --> Endpoint
     Legacy["Legacy Compatibility Methods"] --> Endpoint
 ```
+
+---
+[← Previous: Updates](Updates) | [Home](Home) | [Next: Architecture →](Architecture)

@@ -69,3 +69,6 @@ Set GitHub secret:
 - `UPDATE_SIGNING_PRIVATE_KEY_B64` = base64(private key PEM)
 
 See repository doc `docs/UPDATE_SIGNING.md` for full release setup.
+
+---
+[← Previous: Build and Deploy](Build-and-Deploy) | [Home](Home) | [Next: XML-RPC API →](XML-RPC-API)

@@ -62,3 +62,6 @@ Alternative (requires cross toolchain):
 ```bash
 ./scripts/build_arm64.sh
 ```
+
+---
+[← Previous: Command Line](Command-Line) | [Home](Home) | [Next: Updates →](Updates)

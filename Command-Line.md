@@ -20,3 +20,6 @@ multipack-parser --version
 multipack-parser --verbose
 multipack-parser --no-virtual-keyboard
 ```
+
+---
+[← Previous: Configuration](Configuration) | [Home](Home) | [Next: Build and Deploy →](Build-and-Deploy)

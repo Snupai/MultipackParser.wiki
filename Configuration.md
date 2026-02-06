@@ -41,3 +41,6 @@ The updater can read trusted public key from:
 - `MULTIPACK_UPDATE_PUBLIC_KEY_FILE` (path to PEM)
 
 If unset, the app expects a deployed public key file near the executable.
+
+---
+[← Previous: Operations Guide](Operations-Guide) | [Home](Home) | [Next: Command Line →](Command-Line)

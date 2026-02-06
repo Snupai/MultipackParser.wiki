@@ -53,3 +53,6 @@ flowchart TD
     Normal -- "Yes" --> Clear["Clear Alarm"]
     Normal -- "No" --> Alarm["Play Alarm and Raise Alert"]
 ```
+
+---
+[← Previous: Getting Started](Getting-Started) | [Home](Home) | [Next: Configuration →](Configuration)
