@@ -18,6 +18,16 @@ Each signed release should provide:
 4. Verifies package SHA-256.
 5. Downloads/copies and installs update.
 
+```mermaid
+flowchart TD
+    Check["Check Latest Release"] --> Assets["Find Package Manifest Signature"]
+    Assets --> VerifySig{"Manifest Signature Valid"}
+    VerifySig -- "No" --> FailSig["Stop with Verification Error"]
+    VerifySig -- "Yes" --> VerifyHash{"Package SHA256 Matches"}
+    VerifyHash -- "No" --> FailHash["Stop with Integrity Error"]
+    VerifyHash -- "Yes" --> Install["Install Update"]
+```
+
 ## Offline (USB) Update Flow
 
 Put the same three files in:
@@ -26,6 +36,16 @@ Put the same three files in:
 - `updates/` under USB path
 
 The manifest `package.file` value must match the package filename.
+
+```mermaid
+flowchart TD
+    Usb["USB Directory"] --> Read["Read Manifest and Signature"]
+    Read --> VerifyUsbSig{"Signature Valid"}
+    VerifyUsbSig -- "No" --> UsbFail["Reject USB Update"]
+    VerifyUsbSig -- "Yes" --> VerifyUsbHash{"SHA256 Valid"}
+    VerifyUsbHash -- "No" --> UsbFailHash["Reject Package"]
+    VerifyUsbHash -- "Yes" --> Copy["Copy to Cache and Install"]
+```
 
 ## Trusted Public Key
 

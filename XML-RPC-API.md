@@ -6,6 +6,20 @@
 - Default bind: all interfaces
 - Default port: `8080`
 
+```mermaid
+sequenceDiagram
+    participant R as "UR Robot"
+    participant X as "XmlRpcServer"
+    participant G as "GlobalState"
+    participant D as "DatabaseManager"
+
+    R->>X: "HTTP XML-RPC method call"
+    X->>X: "Parse method and params"
+    X->>G: "Read runtime state"
+    X->>D: "Read persisted plan data (if needed)"
+    X-->>R: "XML-RPC response"
+```
+
 ## Method Naming
 
 Two naming styles are registered:
@@ -48,3 +62,11 @@ Two naming styles are registered:
 ## Introspection Helper
 
 - `get_available_functions`: returns registered method names.
+
+```mermaid
+flowchart LR
+    Core["Core Data Methods"] --> Endpoint["XML-RPC Endpoint"]
+    Scanner["Scanner and Safety Methods"] --> Endpoint
+    Ur20["UR20 Palette Control Methods"] --> Endpoint
+    Legacy["Legacy Compatibility Methods"] --> Endpoint
+```
