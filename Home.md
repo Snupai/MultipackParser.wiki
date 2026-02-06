@@ -1,17 +1,27 @@
-# MultipackParser wiki
+# MultipackParser Wiki
 
-## Welcome to the MultipackParser wiki!
+MultipackParser is a Qt6/C++ application that connects Multipack pallet plans (`.rob`) with Universal Robots (UR10/UR20) palletizing workflows.
 
-This is Github wiki page for the MultipackParser project.
+This wiki is the practical guide for operators, integrators, and developers.
 
-## What is MultipackParser?
+## Start Here
 
-MultipackParser is a tool that parses the output of the Multipack tool and converts it into a more readable format.
+- [Getting Started](Getting-Started)
+- [Operations Guide](Operations-Guide)
+- [Configuration](Configuration)
+- [Command Line](Command-Line)
+- [Build and Deploy](Build-and-Deploy)
+- [Updates](Updates)
+- [XML-RPC API](XML-RPC-API)
+- [Architecture](Architecture)
+- [Troubleshooting](Troubleshooting)
+- [Development Notes](Development)
 
-## How to install MultipackParser?
+## What the App Does
 
-MultipackParser is a command line tool that can be run from the terminal.
-
-## How to use MultipackParser?
-
-MultipackParser is a command line tool that can be run from the terminal. For detailed usage instructions, see the [Command Line Interface](https://github.com/Snupai/MultipackParser/wiki/cli) documentation.
+- Imports and parses Multipack `.rob` files.
+- Stores pallet plans in SQLite (`paletten.db`).
+- Serves robot data via built-in XML-RPC server (default port `8080`).
+- Talks to UR Dashboard Server (default port `29999`) for robot status and control.
+- Monitors scanner/safety state and plays warning/alarm audio.
+- Supports online and offline signed update workflows.
