@@ -1,67 +1,90 @@
 # Build and Deploy
 
-## Native Build Script
+The C++ rewrite is a Qt6/C++17 CMake project. The main executable target is `multipack-parser`; shared application code is built as `multipack-lib`.
 
-Recommended local build:
+## Requirements
+
+| Dependency | Notes |
+|---|---|
+| CMake 3.20+ | Required by the top-level project. |
+| C++17 compiler | GCC, Clang, MSVC, or MinGW with C++17 support. |
+| Qt6 | Required components: Core, Widgets, Network, Sql, Multimedia, Concurrent, UiTools. Qt Test is required only with `BUILD_TESTS=ON`. |
+| Threads | Required. |
+| SQLite3 | Optional CMake package; the application also uses Qt SQL. |
+| OpenSSL | Optional; enables OpenSSL support for password/update crypto. |
+| VTK | Optional visualization support when `ENABLE_VTK=ON`. |
+
+## Native Build Scripts
+
+Linux/macOS:
 
 ```bash
 ./build.sh
+./build.sh --debug
+./build.sh --clean --run
+./build.sh --portable
+./build.sh --jobs 8
 ```
 
-Useful options:
+Windows:
 
-- `--debug` build debug configuration
-- `--clean` remove build dir first
-- `--run` run after successful build
-- `--jobs N` set parallel jobs
-
-Example:
-
-```bash
-./build.sh --clean --debug --run
+```powershell
+.\build.bat
+.\build.bat --debug
+.\build.bat --clean --run
+.\build.bat --arm64
 ```
 
 ## Manual CMake Build
 
 ```bash
-mkdir -p build
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --target multipack-parser -j
+./build/bin/multipack-parser
 ```
 
 ## CMake Options
 
-- `ENABLE_VTK` (default `ON`)
-- `BUILD_TESTS` (default `OFF`)
-- `STATIC_BUILD` (default `OFF`)
+| Option | Default | Meaning |
+|---|---:|---|
+| `BUILD_TESTS` | `OFF` | Build Qt test executables from `tests/`. |
+| `ENABLE_VTK` | `ON` | Enable VTK-backed visualization when VTK is found. |
+| `STATIC_BUILD` | `OFF` | Reserved build switch for static packaging. |
+| `MULTIPACK_SAFE_ARM64_EMULATION` | `OFF` | Disable aggressive ARM CPU tuning for more stable Docker/QEMU ARM64 builds. |
 
-## ARM64 Deployment Bundle (Docker)
+## Running Tests
+
+```bash
+cmake -S . -B build-tests -DBUILD_TESTS=ON -DENABLE_VTK=OFF
+cmake --build build-tests
+ctest --test-dir build-tests --output-on-failure
+```
+
+On Windows, the Qt6 `bin` directory must be on `PATH` before running tests or the executable directly.
+
+## ARM64 Deployment Bundle
+
+Linux/macOS host:
 
 ```bash
 ./docker-build.sh
 ```
 
-Creates:
+Windows host:
 
-- `output/multipack-parser-arm64.tar.gz`
-- `output/multipack-parser-arm64/` (expanded bundle)
-
-Run on target machine:
-
-```bash
-cd /opt/multipack-parser
-./run.sh
+```powershell
+.\docker-build.bat
+.\docker-build.bat --portable
 ```
 
-Optional systemd service file is included as `multipack-parser.service` inside the bundle.
+Expected output:
 
-## Cross-Compile Script
-
-Alternative (requires cross toolchain):
-
-```bash
-./scripts/build_arm64.sh
+```text
+output/multipack-parser-arm64.tar.gz
+output/multipack-parser-arm64-portable.run
 ```
+
+The portable `.run` file is a single-file Linux launcher.
 
 ---
-[← Previous: Command Line](Command-Line) | [Home](Home) | [Next: Updates →](Updates)
+[<- Previous: Command Line](Command-Line) | [Home](Home) | [Next: Updates ->](Updates)

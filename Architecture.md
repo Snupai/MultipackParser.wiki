@@ -1,22 +1,31 @@
 # Architecture
 
+The rewrite is organized under the `multipack` namespace and uses Qt objects, signals, slots, and RAII-style ownership. The UI runs on the Qt main thread; network, robot, monitoring, and audio work are coordinated through Qt events and timers.
+
 ## Startup Sequence
 
 `main.cpp` boot flow:
 
 1. Set platform environment variables.
 2. Parse CLI options.
-3. Create `Application`.
-4. Run `AppInitializer` sequence:
-   - logging
-   - settings
-   - database
-   - USB monitor + DB refresh
-   - XML-RPC server object
-   - robot controller object
-   - audio manager
-   - auto-updater
-5. Create and show `MainWindow`.
+3. Create `core::Application`.
+4. Run `core::AppInitializer`.
+5. Create and wire `ui::MainWindow`.
+6. Show the main window and enter the Qt event loop.
+
+`AppInitializer::initialize()` runs:
+
+| Progress | Step | Fatal on failure |
+|---:|---|---|
+| 5% | Initialize logging | Yes |
+| 15% | Load settings | Yes |
+| 30% | Open/create database | Yes |
+| 40% | Start USB monitor and refresh database from USB | No |
+| 50% | Register and start XML-RPC server | No |
+| 70% | Connect robot Dashboard client | No |
+| 85% | Initialize audio | No |
+| 90% | Initialize auto-updater | No |
+| 100% | Show main window | Yes |
 
 ```mermaid
 sequenceDiagram
@@ -28,11 +37,8 @@ sequenceDiagram
     M->>M: "Setup environment and parse CLI"
     M->>A: "Create application object"
     A->>I: "initialize()"
-    I->>I: "Logging"
-    I->>I: "Settings"
-    I->>I: "Database"
-    I->>I: "USB monitor"
-    I->>I: "XML-RPC and robot/audio/updater"
+    I->>I: "Logging, settings, database"
+    I->>I: "USB, XML-RPC, robot, audio, updater"
     I-->>A: "Initialization complete"
     A->>W: "Create and wire UI"
     A->>W: "Show and run event loop"
@@ -40,14 +46,18 @@ sequenceDiagram
 
 ## Main Modules
 
-- `core/`: app lifecycle, shared state, startup coordination
-- `config/`: defaults and `settings.json` access
-- `database/`: SQLite schema, load/save/filter plan data
-- `system/`: `.rob` parsing, USB monitoring, update system
-- `network/`: XML-RPC server and method handlers
-- `robot/`: UR dashboard communication and status parsing
-- `audio/`: playback queue and safety monitor
-- `ui/`: Qt UI and operation workflows
+| Path | Responsibility |
+|---|---|
+| `src/core`, `include/multipack/core` | Application lifecycle, initialization, global state, CLI parsing. |
+| `src/ui`, `include/multipack/ui` | Qt widgets, dialogs, visualization, operator interaction. |
+| `src/database`, `include/multipack/database` | SQLite schema, palette persistence, query helpers. |
+| `src/network`, `include/multipack/network` | Built-in HTTP/XML-RPC server and robot method handlers. |
+| `src/robot`, `include/multipack/robot` | Universal Robots Dashboard Server client and polling. |
+| `src/system`, `include/multipack/system` | USB monitoring, `.rob` parsing, file operations, updates. |
+| `src/audio`, `include/multipack/audio` | Audio playback, queueing, safety warnings. |
+| `src/config`, `include/multipack/config` | Runtime settings and logging. |
+| `src/message`, `include/multipack/message` | Status and message handling. |
+| `src/utils`, `include/multipack/utils` | Validation, string, and socket helpers. |
 
 ```mermaid
 flowchart LR
@@ -67,37 +77,48 @@ flowchart LR
     UI --> Net
     UI --> Robot
     UI --> Audio
-    Net --> DB
     Net --> Core
+    Net --> DB
     Robot --> Core
     Audio --> Robot
 ```
 
-## Runtime Data Flow
+## Global State
 
-1. `.rob` files are parsed (`RobFileParser`).
-2. Parsed data is stored in SQLite (`DatabaseManager`).
-3. UI loads selected plan and updates global runtime state.
-4. Robot requests values over XML-RPC.
-5. Server returns pallet/package/layer/position/scanner data.
+`core::GlobalState` is the live bridge between UI state, loaded palette data, robot state, and XML-RPC responses. It stores palette/package/layer data, current file metadata, robot connection state, UR20 active-palette state, scanner state, clamp state, scanner overrides, label inversion, and current layer.
+
+The XML-RPC server checks `GlobalState::hasLoadedData()` before serving operational methods. Data is ready only when a current file name is set and the number of layers is greater than zero.
+
+## Runtime Data Flow
 
 ```mermaid
 flowchart LR
     Rob[".rob Files"] --> Parser["RobFileParser"]
-    Parser --> Db["SQLite (paletten.db)"]
-    Db --> Ui["MainWindow"]
-    Ui --> State["GlobalState"]
+    Parser --> Db["SQLite paletten.db"]
+    Db --> State["GlobalState"]
+    Ui["MainWindow"] --> State
     Robot["UR Robot"] --> Rpc["XML-RPC Server"]
     Rpc --> State
     Rpc --> Robot
 ```
 
+## Package Position Request
+
+```text
+UR_PaketPos(index)
+  -> GlobalState::packagePosition(index)
+  -> optional label-invert rotation
+  -> optional UR20 palette-2 coordinate transform
+  -> int[9] response
+```
+
 ## Concurrency Notes
 
 - Qt event loop drives UI and network objects.
-- Robot status monitor runs in dedicated thread.
-- USB database refresh is asynchronous (`QtConcurrent`).
+- Shared state access in `GlobalState` is protected by `QMutex`.
+- Robot status monitoring uses polling/timers and dashboard sockets.
+- USB database refresh is asynchronous.
 - Safety monitoring uses periodic timer checks.
 
 ---
-[← Previous: XML-RPC API](XML-RPC-API) | [Home](Home) | [Next: Troubleshooting →](Troubleshooting)
+[<- Previous: XML-RPC API](XML-RPC-API) | [Home](Home) | [Next: Troubleshooting ->](Troubleshooting)
