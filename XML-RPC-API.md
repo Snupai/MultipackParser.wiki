@@ -1,6 +1,6 @@
 # XML-RPC API
 
-The built-in XML-RPC server is the main Universal Robots client contract. In the current `feat/cpp-rewrite` branch, `XmlRpcServer::registerStandardMethods()` registers 52 active methods.
+The built-in XML-RPC server is the main Universal Robots client contract. `XmlRpcServer::registerStandardMethods()` registers 52 active methods.
 
 ## Endpoint
 

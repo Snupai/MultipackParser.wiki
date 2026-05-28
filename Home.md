@@ -1,6 +1,6 @@
 # MultipackParser Wiki
 
-MultipackParser is a Qt6/C++17 HMI bridge between Multipack palletizing plans (`.rob`) and Universal Robots UR10/UR20 palletizing workflows. The current wiki content is aligned with the locally checked out `feat/cpp-rewrite` branch under `D:\Raspi\MultipackParser`.
+MultipackParser is a Qt6/C++17 HMI bridge between Multipack palletizing plans (`.rob`) and Universal Robots UR10/UR20 palletizing workflows.
 
 This wiki is the practical guide for operators, robot integrators, and developers.
 
