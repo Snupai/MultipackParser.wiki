@@ -25,7 +25,8 @@
 
 ## Update verification fails
 
-- Deploy correct update public key.
+- Confirm the app was built with OpenSSL support; signed update verification requires it.
+- If using a public-key override, confirm it matches the private key used to sign the release.
 - Check signature file and manifest belong to same release.
 - Confirm package SHA-256 matches manifest.
 

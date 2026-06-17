@@ -11,7 +11,7 @@ The C++ rewrite is a Qt6/C++17 CMake project. The main executable target is `mul
 | Qt6 | Required components: Core, Widgets, Network, Sql, Multimedia, Concurrent, UiTools. Qt Test is required only with `BUILD_TESTS=ON`. |
 | Threads | Required. |
 | SQLite3 | Optional CMake package; the application also uses Qt SQL. |
-| OpenSSL | Optional; enables OpenSSL support for password/update crypto. |
+| OpenSSL | Optional at configure time, but required for signed update verification. |
 | VTK | Optional visualization support when `ENABLE_VTK=ON`. |
 
 ## Native Build Scripts
@@ -84,7 +84,16 @@ output/multipack-parser-arm64.tar.gz
 output/multipack-parser-arm64-portable.run
 ```
 
-The portable `.run` file is a single-file Linux launcher.
+The portable `.run` file is a single-file Linux launcher. The app contains the
+default update public key in the binary, so these ARM64 deliverables do not need
+a separately provisioned `update-public-key.pem` for normal signed updates.
+
+Tag release workflow assets also include:
+
+```text
+multipack-parser-arm64-manifest.json
+multipack-parser-arm64-manifest.sig
+```
 
 ---
 [<- Previous: Command Line](Command-Line) | [Home](Home) | [Next: Updates ->](Updates)

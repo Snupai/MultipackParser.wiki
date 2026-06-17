@@ -49,11 +49,19 @@ flowchart TD
 
 ## Trusted Public Key
 
-Provide trusted key by one of:
+The current app embeds the default Ed25519 public key used to verify signed
+update manifests. Normal ARM64 release bundles and portable `.run` launchers do
+not require a separately deployed public key.
 
-- file near app deployment
-- `MULTIPACK_UPDATE_PUBLIC_KEY_FILE`
-- `MULTIPACK_UPDATE_PUBLIC_KEY_PEM`
+Runtime lookup order is:
+
+1. `MULTIPACK_UPDATE_PUBLIC_KEY_PEM`
+2. `MULTIPACK_UPDATE_PUBLIC_KEY_FILE`
+3. `update-public-key.pem` next to `multipack-parser`
+4. `update-public-key.pem` in the current working directory
+5. Embedded public key compiled into `src/system/AutoUpdater.cpp`
+
+Use file/env overrides only for development, testing, or key rotation.
 
 ## Signing Setup (Maintainers)
 
@@ -67,6 +75,12 @@ openssl pkey -in update-signing-private.pem -pubout -out update-public-key.pem
 Set GitHub secret:
 
 - `UPDATE_SIGNING_PRIVATE_KEY_B64` = base64(private key PEM)
+
+The secret is a repository Actions secret. Do not commit or deploy the private
+key or the base64 secret value.
+
+When rotating keys, update the embedded public key in `AutoUpdater.cpp` and then
+rebuild the ARM64 release bundle so future updates can verify the new signatures.
 
 See repository doc `docs/UPDATE_SIGNING.md` for full release setup.
 

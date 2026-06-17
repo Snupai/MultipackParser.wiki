@@ -104,16 +104,20 @@ Admin passwords are stored as:
 
 If an existing settings file lacks `admin.password_hash`, the application writes a hash for the default password `666666`.
 
-## Update Signing Runtime Keys
+## Update Signing Runtime Overrides
 
-The updater can read a trusted public key from:
+The updater has a default trusted Ed25519 public key embedded in the binary.
+These settings override that embedded key:
 
 | Variable | Meaning |
 |---|---|
 | `MULTIPACK_UPDATE_PUBLIC_KEY_PEM` | Inline public key PEM. |
 | `MULTIPACK_UPDATE_PUBLIC_KEY_FILE` | Path to public key PEM. |
 
-If unset, the app expects a deployed public key file near the executable.
+The app also checks `update-public-key.pem` next to `multipack-parser` and in the
+current working directory before falling back to the embedded key. Leave these
+unset for normal production deployments unless testing or rotating the update
+signing key.
 
 ---
 [<- Previous: Operations Guide](Operations-Guide) | [Home](Home) | [Next: Command Line ->](Command-Line)
